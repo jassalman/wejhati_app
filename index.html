@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#8f3a34">
+  <title>أمناكم الله | تطبيق وجهتي</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-stage">
+    <aside class="story-panel" aria-label="نبذة عن التطبيق">
+      <div class="story-card">
+        <img src="assets/logos/amanakum-logo-transparent.png" alt="شعار أمناكم الله">
+        <span>نموذج تطبيق لمشروع جامعي</span>
+        <h1>أمناكم الله</h1>
+        <p>تجربة تطبيقية لحملة حكومية بحرينية تساعد المواطن على تسجيل وجهته، تأكيد وصوله، متابعة تنبيهات السفر، وحفظ وثائقه المهمة قبل الرحلة.</p>
+        <div class="story-stats">
+          <b>وجهتي 2.0</b>
+          <b>أنا بخير</b>
+          <b>خزنة الوثائق</b>
+          <b>مساعد ذكي</b>
+        </div>
+      </div>
+    </aside>
+
+    <main class="phone-shell" aria-label="نموذج تطبيق أمناكم الله">
+      <div class="status-bar" aria-hidden="true">
+        <span>12:24</span>
+        <span>5G • 100%</span>
+      </div>
+
+      <div class="project-notice">
+        هذا النموذج لمشروع جامعي ولا يمثل الجهة الرسمية.
+      </div>
+
+      <header class="app-header">
+        <button class="icon-button" type="button" data-go="alerts" aria-label="الإشعارات">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 16v-5a6 6 0 0 0-12 0v5l-2 2h16Z"></path><path d="M9.5 20a2.7 2.7 0 0 0 5 0"></path></svg>
+        </button>
+        <div class="app-title">
+          <img src="assets/logos/wejhaty-logo-transparent.png" alt="شعار تطبيق وجهتي">
+          <div>
+            <strong>تطبيق وجهتي</strong>
+            <span>أمناكم الله</span>
+          </div>
+        </div>
+        <button class="icon-button" type="button" data-go="services" aria-label="القائمة">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+        </button>
+      </header>
+
+      <div class="alert-strip" id="topAlert">
+        <span class="level-badge">الدرجة الرابعة</span>
+        <p>عدم السفر إلى إيران والعراق نظرًا لاستمرار توتر الأوضاع الأمنية الراهنة.</p>
+        <button type="button" aria-label="إخفاء التنبيه" data-dismiss-alert>×</button>
+      </div>
+
+      <div class="screen-stack">
+        <section class="screen is-active" id="home" aria-labelledby="home-title">
+          <div class="hero-card">
+            <div class="hero-copy">
+              <span class="eyebrow">مسافر؟</span>
+              <h2 id="home-title">سجّل وجهتك قبل لا تطير</h2>
+              <p>فعّل التنبيهات، احفظ وثائقك، وخلك مطمّن. البحرين وياك وين ما تكون.</p>
+              <button class="primary-action" type="button" data-go="trip">سجّل رحلتك الآن</button>
+            </div>
+            <img src="assets/images/amanakum-home-confirmation.png" alt="تأكيد الوصول عبر تطبيق وجهتي">
+          </div>
+
+          <div class="quick-grid" aria-label="إجراءات سريعة">
+            <button type="button" data-go="trip">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17 20 7M4 17l5-1 1 5 10-14"></path></svg>
+              <span>سجّل رحلة</span>
+            </button>
+            <button type="button" id="safeNow">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"></path></svg>
+              <span>أنا بخير</span>
+            </button>
+            <button type="button" data-go="services">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M4 8h16M6 21h12"></path></svg>
+              <span>طوارئ فورية</span>
+            </button>
+            <button type="button" data-go="missions">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-5.2 7-11a7 7 0 0 0-14 0c0 5.8 7 11 7 11Z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>
+              <span>أقرب بعثة</span>
+            </button>
+          </div>
+
+          <article class="trip-card" id="tripSummary">
+            <div>
+              <span>رحلتك الحالية</span>
+              <strong>لا توجد رحلة مسجلة</strong>
+              <small>سجّل وجهتك عشان توصلك التنبيهات حسب الدولة والمدينة.</small>
+            </div>
+            <button type="button" data-go="trip">إضافة</button>
+          </article>
+
+          <section class="info-card">
+            <h3>زر أنا بخير</h3>
+            <p>عند الوصول أو وقت الأزمة، تضغط الزر ليتم تسجيل حالة الاطمئنان وإرسال إشعار لجهة الاتصال المسجلة، مع تحديث حالة رحلتك لدى القناة القنصلية المختصة.</p>
+            <div class="mini-steps" aria-label="طريقة عمل زر أنا بخير">
+              <span>تأكيد الوصول</span>
+              <span>إبلاغ الأسرة</span>
+              <span>تحديث البعثة</span>
+            </div>
+          </section>
+
+          <section class="capability-card" aria-labelledby="capabilities-title">
+            <div class="section-title">
+              <span class="eyebrow">وجهتي 2.0</span>
+              <h3 id="capabilities-title">مزايا تعكس روح الحملة</h3>
+            </div>
+            <div class="capability-list">
+              <article>
+                <b>أنا بخير</b>
+                <span>تأكيد الوصول الآمن وإبلاغ الأسرة والجهات المعنية.</span>
+              </article>
+              <article>
+                <b>تنبيهات ذكية</b>
+                <span>حسب الدولة والمدينة ومستوى تحذير السفر.</span>
+              </article>
+              <article>
+                <b>تواصل فوري</b>
+                <span>واتساب أو محادثة رقمية للحالات العاجلة.</span>
+              </article>
+              <article>
+                <b>خزنة رقمية</b>
+                <span>نسخ آمنة من الجواز والتأمين والتذاكر.</span>
+              </article>
+              <article>
+                <b>مساعد ذكي</b>
+                <span>إجابات سريعة وتوجيه للخدمة المناسبة.</span>
+              </article>
+              <article>
+                <b>تجربة موحدة</b>
+                <span>ربط التطبيق بالموقع والبعثات الدبلوماسية.</span>
+              </article>
+            </div>
+          </section>
+        </section>
+
+        <section class="screen" id="trip" aria-labelledby="trip-title">
+          <div class="screen-head">
+            <span class="eyebrow">خطوة دقيقة</span>
+            <h2 id="trip-title">تسجيل الرحلة</h2>
+            <p>املأ البيانات الأساسية قبل السفر. البيانات تستخدم لأغراض قنصلية وقت الحاجة فقط.</p>
+          </div>
+
+          <form class="trip-form" id="tripForm">
+            <label>الدولة
+              <select name="country" required>
+                <option value="المملكة المتحدة">المملكة المتحدة</option>
+                <option value="الولايات المتحدة">الولايات المتحدة</option>
+                <option value="تركيا">تركيا</option>
+                <option value="السعودية">السعودية</option>
+                <option value="الإمارات">الإمارات</option>
+              </select>
+            </label>
+            <label>المدينة
+              <input name="city" value="لندن" required>
+            </label>
+            <label>مستوى تحذير السفر
+              <select name="alertLevel" required>
+                <option value="1 - احتياطات عادية">1 - احتياطات عادية</option>
+                <option value="2 - زيادة الحذر">2 - زيادة الحذر</option>
+                <option value="3 - إعادة النظر في السفر">3 - إعادة النظر في السفر</option>
+                <option value="4 - عدم السفر">4 - عدم السفر</option>
+              </select>
+            </label>
+            <div class="form-row">
+              <label>تاريخ السفر
+                <input name="start" type="date" required>
+              </label>
+              <label>تاريخ العودة
+                <input name="end" type="date" required>
+              </label>
+            </div>
+            <label>عدد المسافرين
+              <input name="travelers" type="number" min="1" value="1" required>
+            </label>
+            <label>جهة اتصال للطوارئ
+              <input name="contact" value="+973 3XXXXXXX" required>
+            </label>
+            <button class="primary-action" type="submit">حفظ الرحلة وتفعيل التنبيهات</button>
+          </form>
+
+          <div class="timeline">
+            <article><b>قبل السفر</b><span>سجّل بيانات الرحلة ووسائل التواصل.</span></article>
+            <article><b>عند الوصول</b><span>اضغط أنا بخير ليطمئن أهلك.</span></article>
+            <article><b>أثناء الإقامة</b><span>استقبل تنبيهات السفر حسب الدولة والمدينة ومستوى التحذير.</span></article>
+          </div>
+        </section>
+
+        <section class="screen" id="alerts" aria-labelledby="alerts-title">
+          <div class="screen-head">
+            <span class="eyebrow">تنبيهات السفر</span>
+            <h2 id="alerts-title">تنبيهات رسمية حسب الوجهة</h2>
+            <p>ترتبط التنبيهات بالدولة والمدينة ومستوى التحذير المسجل في الرحلة.</p>
+          </div>
+
+          <article class="smart-alert" id="smartAlertSummary">
+            <div>
+              <span>تنبيه ذكي مقترح</span>
+              <strong>لندن، المملكة المتحدة</strong>
+              <small>المستوى 1: احتياطات عادية. سيتم تحديثك عند تغير مستوى التحذير أو ظهور تنبيه مرتبط بالمدينة.</small>
+            </div>
+          </article>
+
+          <div class="notice-list">
+            <article class="warning-card">
+              <button type="button" aria-label="إخفاء التنبيه">×</button>
+              <span class="level-badge">الدرجة الرابعة: عدم السفر</span>
+              <h3>إيران والعراق</h3>
+              <p>منع من السفر إلى إيران والعراق نظرًا لاستمرار توتر الأوضاع الأمنية الراهنة.</p>
+            </article>
+            <article class="warning-card">
+              <button type="button" aria-label="إخفاء التنبيه">×</button>
+              <span class="level-badge">الدرجة الرابعة: عدم السفر</span>
+              <h3>جنوب السودان والكونغو الديمقراطية وأوغندا</h3>
+              <p>منع من السفر إلى جمهورية جنوب السودان وجمهورية الكونغو الديمقراطية وجمهورية أوغندا نظرًا لتفشي فيروس إيبولا.</p>
+            </article>
+          </div>
+
+          <div class="levels">
+            <article><b>1</b><strong>احتياطات عادية</strong><span>تابع التعليمات العامة.</span></article>
+            <article><b>2</b><strong>زيادة الحذر</strong><span>راجع المستجدات قبل السفر.</span></article>
+            <article><b>3</b><strong>إعادة النظر</strong><span>السفر يحتاج تقديرًا أعلى للمخاطر.</span></article>
+            <article><b>4</b><strong>عدم السفر</strong><span>تجنب السفر للوجهة.</span></article>
+          </div>
+        </section>
+
+        <section class="screen" id="services" aria-labelledby="services-title">
+          <div class="screen-head">
+            <span class="eyebrow">خدمات قنصلية</span>
+            <h2 id="services-title">قريبة منك أينما كنت</h2>
+            <p>اختر الخدمة لمعرفة الخطوة التالية أو تواصل للطوارئ المستعجلة.</p>
+          </div>
+
+          <div class="emergency-card">
+            <strong>للطوارئ المستعجلة تواصل على</strong>
+            <a href="tel:+97317227555">+973 17227555</a>
+            <a href="mailto:assist@mofa.gov.bh">assist@mofa.gov.bh</a>
+            <div class="emergency-actions">
+              <a href="https://wa.me/97317227555?text=%D8%A3%D8%AD%D8%AA%D8%A7%D8%AC%20%D9%85%D8%B3%D8%A7%D8%B9%D8%AF%D8%A9%20%D9%82%D9%86%D8%B5%D9%84%D9%8A%D8%A9%20%D8%B9%D8%A7%D8%AC%D9%84%D8%A9" target="_blank" rel="noopener">واتساب</a>
+              <button type="button" id="openChat">محادثة رقمية</button>
+            </div>
+          </div>
+
+          <div class="service-grid">
+            <button type="button">فقدان أو استبدال جواز السفر</button>
+            <button type="button">إصدار تذكرة مرور</button>
+            <button type="button">الإبلاغ عن مولود خارج المملكة</button>
+            <button type="button">متابعة موقوف أو مفقود</button>
+            <button type="button">المساعدة في المرض أو الحوادث</button>
+            <button type="button">التصديقات والتوثيق</button>
+          </div>
+
+          <section class="vault-card" aria-labelledby="vault-title">
+            <div class="section-title">
+              <span class="eyebrow">خزنة رقمية</span>
+              <h3 id="vault-title">وثائقك المهمة في مكان آمن</h3>
+            </div>
+            <div class="vault-list">
+              <article><b>جواز السفر</b><span>نسخة مشفرة</span></article>
+              <article><b>التأمين الصحي</b><span>جاهز وقت الحاجة</span></article>
+              <article><b>تذاكر السفر</b><span>مرتبطة بالرحلة</span></article>
+            </div>
+            <button class="secondary-action" type="button" id="vaultUpload">إضافة وثيقة</button>
+          </section>
+
+          <section class="assistant-card" aria-labelledby="assistant-title">
+            <div class="section-title">
+              <span class="eyebrow">مساعد ذكي</span>
+              <h3 id="assistant-title">اسأل وجهتي قبل لا تحتار</h3>
+            </div>
+            <p id="assistantAnswer">اختر سؤالًا سريعًا وسيتم توجيهك للخدمة المناسبة داخل التطبيق أو الموقع.</p>
+            <div class="assistant-options">
+              <button type="button" data-answer="إذا فقدت جوازك، ابدأ بخدمة تذكرة المرور ثم تواصل مع أقرب بعثة من تبويب البعثات.">ضياع الجواز</button>
+              <button type="button" data-answer="للطوارئ الصحية استخدم الاتصال العاجل أو المحادثة الرقمية وشارك بيانات رحلتك الأساسية.">طارئ صحي</button>
+              <button type="button" data-answer="قبل السفر تأكد من التأشيرة، التأمين، صلاحية الجواز، وسجل الرحلة لتفعيل تنبيهات السفر.">قبل السفر</button>
+            </div>
+          </section>
+
+          <section class="integration-card" aria-labelledby="integration-title">
+            <div class="section-title">
+              <span class="eyebrow">تجربة موحدة</span>
+              <h3 id="integration-title">التطبيق والموقع والبعثات في مسار واحد</h3>
+            </div>
+            <div class="integration-flow">
+              <span>تطبيق وجهتي</span>
+              <span>موقع وزارة الخارجية</span>
+              <span>البعثة الدبلوماسية</span>
+            </div>
+          </section>
+        </section>
+
+        <section class="screen" id="missions" aria-labelledby="missions-title">
+          <div class="screen-head">
+            <span class="eyebrow">بعثات مملكة البحرين</span>
+            <h2 id="missions-title">اختر التصنيف وشوف المواقع</h2>
+            <p>اضغط على أي بعثة للتقريب وعرض المدينة والنوع.</p>
+          </div>
+
+          <div class="mission-tabs" aria-label="تصنيف البعثات">
+            <button class="is-active" type="button" data-mission-filter="all">الكل</button>
+            <button type="button" data-mission-filter="embassy">السفارات</button>
+            <button type="button" data-mission-filter="consulate">القنصليات</button>
+            <button type="button" data-mission-filter="permanent">البعثات الدائمة</button>
+          </div>
+
+          <div class="map-card">
+            <button class="map-reset" type="button" id="mapReset">عرض العالم</button>
+            <div class="map-viewport">
+              <div class="map-layer" id="mapLayer" aria-label="خريطة البعثات"></div>
+            </div>
+            <div class="mission-legend">
+              <span><i class="dot embassy"></i>سفارات</span>
+              <span><i class="dot consulate"></i>قنصليات</span>
+              <span><i class="dot permanent"></i>بعثات دائمة</span>
+            </div>
+          </div>
+
+          <article class="mission-selected" id="missionSelected">
+            <span>اختر بعثة من الخريطة أو القائمة</span>
+            <strong>سيظهر اسم المدينة ونوع البعثة هنا.</strong>
+          </article>
+
+          <div class="mission-list" id="missionList" aria-label="قائمة البعثات"></div>
+        </section>
+      </div>
+
+      <nav class="tabbar" aria-label="تنقل التطبيق">
+        <button class="is-active" type="button" data-go="home">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9H5v-9Z"></path></svg>
+          <span>الرئيسية</span>
+        </button>
+        <button type="button" data-go="trip">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17 20 7M4 17l5-1 1 5 10-14"></path></svg>
+          <span>رحلتي</span>
+        </button>
+        <button type="button" data-go="alerts">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 16v-5a6 6 0 0 0-12 0v5l-2 2h16Z"></path></svg>
+          <span>التنبيهات</span>
+        </button>
+        <button type="button" data-go="services">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M4 8h16M6 21h12"></path></svg>
+          <span>الخدمات</span>
+        </button>
+        <button type="button" data-go="missions">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-5.2 7-11a7 7 0 0 0-14 0c0 5.8 7 11 7 11Z"></path></svg>
+          <span>البعثات</span>
+        </button>
+      </nav>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+{
+  "name": "أمناكم الله - تطبيق وجهتي",
+  "short_name": "أمناكم الله",
+  "description": "نموذج تطبيق لمشروع جامعي عن حملة أمناكم الله المرتبطة بتجربة تطبيق وجهتي.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "dir": "rtl",
+  "lang": "ar-BH",
+  "background_color": "#f6f4f1",
+  "theme_color": "#8f3a34",
+  "icons": [
+    {
+      "src": "assets/logos/wejhaty-logo-transparent.png",
+      "sizes": "220x220",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/logos/amanakum-logo-transparent.png",
+      "sizes": "520x295",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
